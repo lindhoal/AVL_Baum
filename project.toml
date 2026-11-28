@@ -1,0 +1,6 @@
+[project]
+name = "AVL_Tree"
+version = "0.1.0"
+
+[dependencies]
+fbengine = "1.6.0"

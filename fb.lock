@@ -1,0 +1,11 @@
+# fb.lock: the exact versions this package builds with, which fb writes. Don't edit it.
+version = 1
+
+[[package]]
+name = "fbengine"
+version = "1.6.0"
+source = "https://index.futureblitz.dev/"
+checksum = "sha256:6ceb74b53878fba2ecf436d7688dc32586364a0d86dd178e1a2d6699cca3479c"
+size = 219348
+dependencies = []
+targets = { "linux-arm64" = { checksum = "sha256:b8bd067a544f1be298a75b5a8e54ddf0def4441df491097aae8a690950674d70", size = 6063676 }, "linux-x64" = { checksum = "sha256:8d444e373cded38a0836182c49435f0cf4aa57b3338062e362a03aa68da97afd", size = 6435050 }, "macos-arm64" = { checksum = "sha256:8c48bae16fa82e21e3c43b0b88b06a9d539a09f3fc23dabf11994d26b66f9f59", size = 4491958 }, "macos-x64" = { checksum = "sha256:e2127d3efb61b0651c612714a993a6b335fd4201c2f6d16d5102893e44e93f69", size = 4984326 }, "windows-x64" = { checksum = "sha256:19f7ed7ef5fc517db87f2e805fbed0c2f2f6965760f5f407879e5896d25f53a5", size = 6713140 } }

@@ -1,0 +1,143 @@
+Import std.core
+
+Class Knot
+    Field Value: Int
+    Field Left: Knot?
+    Field Right: Knot?
+
+    New(value: Int)
+        Value = value
+        Left = Null
+        Right = Null
+    End New
+End Class
+
+Class S_Tree
+    Field Tree: Knot?
+
+    New()
+        Tree = Null
+    End New
+
+    Method Insert(el: Int)
+        Self.Tree = Self.nsrt(Self.Tree, el)
+    End Method
+
+    Method nsrt(tree0: Knot?, el: Int): Knot?
+        Local tree = tree0
+        If tree == Null
+            Return Knot(el)
+        ElseIf tree.Value == el
+            Return tree
+        ElseIf tree.Value < el
+            tree.Right = Self.nsrt(tree.Right, el)
+        Else
+            tree.Left = Self.nsrt(tree.Left, el)
+        End If
+        tree = Self._mklav(tree)
+        Return tree
+    End Method
+
+    Method _mklav(tree0: Knot?): Knot?
+        Local balance: Int
+        Local tree = tree0
+        If tree != Null
+            balance = Self._balance(tree)
+            If balance < -1 //Linksrotation
+                If Self._balance(tree.Right) <= 0
+                    tree = Self._lrot(tree)
+                Else
+                    tree = Self._rlrot(tree)
+                End If
+            ElseIf balance > 1
+                If Self._balance(tree.Left) >= 0
+                    tree = Self._rrot(tree)
+                Else
+                    tree = Self._lrrot(tree)
+                End If
+            End If
+        End If
+        Return tree
+    End Method
+
+    Method _balance(tree: Knot?): Int
+        Local balance: Int
+        balance = 0
+        If tree != Null
+            balance = Self._height(tree.Left) - Self._height(tree.Right)
+        End If
+        Return balance
+    End Method
+
+    Method height(): Int
+        Return Self._height(Self.Tree)
+    End Method
+
+    Method _height(tree: Knot?): Int
+        If tree == Null
+            Return 0
+        Else
+            Return 1 + Max(Self._height(tree.Right), Self._height(tree.Left))
+        End If
+    End Method
+
+    Method _lrot(tree0: Knot): Knot
+        Print("Leftrotation")
+        If tree0.Right == Null
+            Return tree0
+        End If
+
+        Local tmp: Knot = tree0.Right ?? tree0
+        tree0.Right = tmp.Left
+        tmp.Left = tree0
+
+        Return tmp
+    End Method
+    Method _rrot(tree0: Knot): Knot
+        Print("Rightrotation")
+        If tree0.Left == Null
+            Return tree0
+        End If
+
+        Local tmp: Knot = tree0.Left ?? tree0
+        tree0.Left = tmp.Right
+        tmp.Right = tree0
+
+        Return tmp
+    End Method
+    Method _rlrot(tree0: Knot): Knot
+        tree0.Right = Self._rrot(tree0.Right ?? tree0)
+        Return Self._lrot(tree0)
+    End Method
+    Method _lrrot(tree0: Knot): Knot
+        tree0.Left = Self._lrot(tree0.Left ?? tree0)
+        Return Self._rrot(tree0)
+    End Method
+    Method Show()
+        Self.showtree(Self.Tree, 0)
+    End Method
+
+    Method showtree(tree: Knot?, h: Int)
+        If tree != Null
+            Self.showtree(tree.Right, h + 1)
+            For i = 0 Until h
+                Write("\t ")
+            End For
+            Print("{tree.Value} --<")
+            Self.showtree(tree.Left, h + 1)
+        Else
+            For i = 0 Until h
+                Write("\t ")
+            End For
+            Print("-Leer")
+        End If
+    End Method
+End Class
+
+Local b = S_Tree()
+Local li1: Int32[] = [100, 90, 80, 50, 60, 70, 80]
+For i, el In li1
+    b.Insert(el)
+    Print("eingefügt wurde: {el}")
+End For
+b.Show()
