@@ -4,40 +4,53 @@ Class Knot
     Field Value: Int
     Field Left: Knot?
     Field Right: Knot?
+    Field Height: Int
 
-    New(value: Int)
+    New(value: Int, height: Int)
         Value = value
         Left = Null
         Right = Null
+        Height = height
     End New
 End Class
 
 Class S_Tree
     Field Tree: Knot?
+    Field Total_height: Int32
 
     New()
         Tree = Null
     End New
 
     Method Insert(el: Int)
-        Self.Tree = Self.nsrt(Self.Tree, el)
+        Self.Tree = Self.nsrt(Self.Tree, el, 1)
     End Method
 
-    Method nsrt(tree0: Knot?, el: Int): Knot?
+    Method nsrt(tree0: Knot?, el: Int, h: Int): Knot?
         Local tree = tree0
+        Local h_tmp = h
         If tree == Null
-            Return Knot(el)
+            Return Knot(el, h)
         ElseIf tree.Value == el
             Return tree
         ElseIf tree.Value < el
-            tree.Right = Self.nsrt(tree.Right, el)
+            h_tmp += 1
+            _changeHeight(h_tmp)
+            tree.Right = Self.nsrt(tree.Right, el, h_tmp)
         Else
-            tree.Left = Self.nsrt(tree.Left, el)
+            h_tmp += 1
+            _changeHeight(h_tmp)
+            tree.Left = Self.nsrt(tree.Left, el, h_tmp)
         End If
         tree = Self._mklav(tree)
         Return tree
     End Method
 
+    Method _changeHeight(compare: Int32)
+        If compare > Self.Total_height
+            Self.Total_height = compare
+        End If
+    End Method
     Method _mklav(tree0: Knot?): Knot?
         Local balance: Int
         Local tree = tree0
@@ -73,6 +86,10 @@ Class S_Tree
         Return Self._height(Self.Tree)
     End Method
 
+    Method height2(): Int
+        Return Self.Total_height
+    End Method
+
     Method _height(tree: Knot?): Int
         If tree == Null
             Return 0
@@ -90,7 +107,14 @@ Class S_Tree
         Local tmp: Knot = tree0.Right ?? tree0
         tree0.Right = tmp.Left
         tmp.Left = tree0
-
+        tmp.Height = tmp.Height - 1
+        Local left: Knot? = tmp.Left
+        Local right: Knot? = tmp.Right
+        If left != Null && right != Null
+            left.Height = left.Height + 1
+            right.Height = right.Height - 1
+        End If
+        Self.Total_height = Self.Total_height - 1
         Return tmp
     End Method
     Method _rrot(tree0: Knot): Knot
@@ -102,7 +126,14 @@ Class S_Tree
         Local tmp: Knot = tree0.Left ?? tree0
         tree0.Left = tmp.Right
         tmp.Right = tree0
-
+        tmp.Height = tmp.Height - 1
+        Local left: Knot? = tmp.Left
+        Local right: Knot? = tmp.Right
+        If left != Null && right != Null
+            left.Height = left.Height - 1
+            right.Height = right.Height + 1
+        End If
+        Self.Total_height = Self.Total_height - 1
         Return tmp
     End Method
     Method _rlrot(tree0: Knot): Knot
@@ -135,9 +166,11 @@ Class S_Tree
 End Class
 
 Local b = S_Tree()
-Local li1: Int32[] = [100, 90, 80, 50, 60, 70, 80]
+Local li1: Int32[] = [60, 70, 80, 55, 20, 30, 13, 19, 50, 44, 15, 75]
 For i, el In li1
     b.Insert(el)
     Print("eingefügt wurde: {el}")
 End For
 b.Show()
+Print(b.height())
+Print(b.height2())
